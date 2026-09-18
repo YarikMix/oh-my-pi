@@ -52,6 +52,11 @@
 
 - Steering messages from `/btw`, including those sent via `app.btw.inject`, now appear in the transcript as `btw → main` rather than as your own messages.
 - MCP servers above `mcp.namespaceThreshold` (12 tools by default) now expose a single `mcp-<server>` Bash command with subcommands and a server namespace in eval, instead of one command per tool. Tools are grouped by name prefix, with documentation available on demand.
+### Fixed
+
+- Fixed Figma remote MCP OAuth registration by using its catalog-compatible client identity and fixed loopback callback when no explicit OAuth client is configured, allowing `/mcp add figma --url https://mcp.figma.com/mcp --transport http` to complete authentication.
+
+## [18.2.6] - 2026-09-18
 
 ### Fixed
 
