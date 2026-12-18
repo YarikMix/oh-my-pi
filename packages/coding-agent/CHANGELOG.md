@@ -18,6 +18,7 @@
 
 ### Fixed
 
+- Figma remote MCP OAuth registration now uses a fixed loopback callback when no client or callback is configured ([#12470](https://github.com/can1357/oh-my-pi/pull/12470) by [@peterrauscher](https://github.com/peterrauscher)).
 - Edit headers (`@@:open`, `@@:find`, `@@:rep` …) that the model copies from a file, page or message into an edit are written as text instead of opening another file or starting another operation, with every model (reported by [@radkawar](https://github.com/radkawar)).
 - A collab guest no longer runs turns of its own: scheduled prompts in the host's transcript, `/btw` and continue/retry stay with the host, so the guest's credentials never reach the host's model endpoint.
 - Page data shaped like a serialized function (`{__omp_fn: …}`) passed back to a browser or computer helper is treated as data instead of being compiled in omp's process.
@@ -52,11 +53,6 @@
 
 - Steering messages from `/btw`, including those sent via `app.btw.inject`, now appear in the transcript as `btw → main` rather than as your own messages.
 - MCP servers above `mcp.namespaceThreshold` (12 tools by default) now expose a single `mcp-<server>` Bash command with subcommands and a server namespace in eval, instead of one command per tool. Tools are grouped by name prefix, with documentation available on demand.
-### Fixed
-
-- Fixed Figma remote MCP OAuth registration by using its catalog-compatible client identity and fixed loopback callback when no explicit OAuth client is configured, allowing `/mcp add figma --url https://mcp.figma.com/mcp --transport http` to complete authentication.
-
-## [18.2.6] - 2026-09-18
 
 ### Fixed
 
